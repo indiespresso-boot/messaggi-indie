@@ -5,9 +5,11 @@
       ".write": "auth != null"
     },
     "messages": {
-      ".read": "auth != null",
+      ".read": "auth != null || (query.orderByChild === 'status' && (query.equalTo === 'approved' || query.equalTo === 'shown'))",
+      ".indexOn": ["status"],
       "$id": {
-        ".write": "auth != null || (!data.exists() && newData.child('status').val() === 'pending')",
+        ".read": "auth != null || data.child('status').val() === 'approved' || data.child('status').val() === 'shown'",
+        ".write": "auth != null || (!data.exists() && newData.child('status').val() === 'pending') || (data.child('status').val() === 'approved' && newData.child('status').val() === 'shown' && newData.child('msg').val() === data.child('msg').val() && newData.child('nome').val() === data.child('nome').val() && newData.child('photoURL').val() === data.child('photoURL').val() && newData.child('ts').val() === data.child('ts').val()) || (data.child('status').val() === 'shown' && !newData.exists())",
         ".validate": "newData.child('msg').isString() && newData.child('msg').val().length <= 40 && newData.child('ts').isNumber() && newData.child('status').isString() && (!newData.child('nome').exists() || (newData.child('nome').isString() && newData.child('nome').val().length <= 40)) && (!newData.child('photoURL').exists() || (newData.child('photoURL').isString() && newData.child('photoURL').val().matches(/^https:\\/\\/.*/)))",
         "msg": {},
         "nome": {},
